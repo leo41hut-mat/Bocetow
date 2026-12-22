@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BOCETOW · Catálogo de servicios digitales</title>
+<meta name="claude:search" content="Catálogo de servicios digitales de BOCETOW: portada y página de servicios con 40 servicios en cuatro áreas, cada uno con un ejemplo visual, búsqueda, filtros y presupuesto por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f3efe6;
+  --surface: #fffdf8;
+  --ink: #15130f;
+  --muted: #69635a;
+  --line: #d9d2c4;
+  --accent: #ff5a1f;
+  --accent-ink: #ffffff;
+  --chip: #ebe5d7;
+  --ej-bg: #fbf3e4;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e0d0b;
+    --surface: #181713;
+    --ink: #f5f1e8;
+    --muted: #a59e90;
+    --line: #2f2c26;
+    --accent: #ff7a4a;
+    --accent-ink: #15130f;
+    --chip: #232119;
+    --ej-bg: #1d1b16;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e0d0b;
+  --surface: #181713;
+  --ink: #f5f1e8;
+  --muted: #a59e90;
+  --line: #2f2c26;
+  --accent: #ff7a4a;
+  --accent-ink: #15130f;
+  --chip: #232119;
+  --ej-bg: #1d1b16;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.display { font-family: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif; letter-spacing: -0.02em; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+[hidden] { display: none !important; }
+
+/* Fondo creativo */
+body {
+  background:
+    radial-gradient(60vmax 60vmax at 100% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 62%),
+    radial-gradient(50vmax 50vmax at 0% 100%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+.bg-art { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: hidden; }
+.bg-art .a { fill: var(--accent); opacity: .22; }
+.bg-art .l { fill: none; stroke: var(--ink); stroke-width: 1.5; opacity: .14; }
+.bg-art .i { fill: var(--ink); opacity: .07; }
+.bg-art .dots { fill: var(--ink); opacity: .18; }
+.bg-art .sq { fill: none; stroke: var(--accent); stroke-width: 2; opacity: .35; }
+.bg-art g { transform-box: fill-box; transform-origin: center; }
+.bg-art .drift { animation: drift 14s ease-in-out infinite alternate; }
+.bg-art .drift2 { animation: drift 18s ease-in-out infinite alternate-reverse; }
+@keyframes drift { from { transform: translate(0,0) rotate(0deg); } to { transform: translate(14px,-18px) rotate(8deg); } }
+@media (prefers-reduced-motion: reduce) { .bg-art .drift, .bg-art .drift2 { animation: none; } }
+.view, footer, .cta { position: relative; z-index: 1; }
+
+.hero-brand { display: flex; align-items: center; gap: 14px; margin: 0 0 22px; font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.01em; }
+.hero-brand .mark { width: 62px; height: 62px; border-radius: 16px; font-size: 2.1rem; }
+
+/* Cabecera */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) 24px 14px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; text-decoration: none; }
+.mark {
+  width: 50px; height: 50px; border-radius: 14px; font-size: 1.7rem; line-height: 1;
+  background: var(--ink); color: var(--bg);
+  display: grid; place-items: center;
+  font-family: "Bricolage Grotesque", sans-serif; font-weight: 800;
+}
+.nav { display: flex; gap: 8px; align-items: center; }
+.nav a.link { padding: 10px 12px; text-decoration: none; font-weight: 600; color: var(--muted); min-height: 44px; display: inline-flex; align-items: center; }
+.nav a.link:hover, .nav a.link[aria-current="page"] { color: var(--ink); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 10px 18px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font: 600 15px/1 "Instrument Sans", sans-serif; text-decoration: none; cursor: pointer;
+  transition: transform .15s ease, background .15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn-ghost { background: transparent; }
+
+/* Portada */
+.inicio {
+  min-height: calc(100vh - 75px);
+  min-height: calc(100svh - 75px);
+  display: flex;
+  align-items: center;
+}
+.hero { max-width: 1120px; margin: 0 auto; padding: 48px 24px; width: 100%; }
+.kicker {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); margin: 0 0 20px;
+}
+.kicker::before { content: ""; width: 26px; height: 2px; background: var(--accent); }
+h1.display {
+  font-size: clamp(2.6rem, 8vw, 6rem);
+  line-height: .98;
+  margin: 0 0 24px;
+  font-weight: 800;
+  max-width: 14ch;
+}
+h1 .hl { color: var(--accent); }
+.lead { font-size: clamp(1.05rem, 2vw, 1.25rem); color: var(--muted); max-width: 56ch; margin: 0 0 32px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+.hero-actions .btn { min-height: 52px; padding: 14px 26px; font-size: 16px; }
+.stats { display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid var(--line); }
+.stat { flex: 1 1 180px; padding: 20px 20px 0 0; }
+.stat b { display: block; font-family: "Bricolage Grotesque", sans-serif; font-size: 2.4rem; line-height: 1; font-weight: 800; }
+.stat span { color: var(--muted); font-size: 14px; }
+
+/* Página de servicios */
+.servicios-top { max-width: 1120px; margin: 0 auto; padding: 40px 24px 0; }
+.servicios-top h1 { font-family: "Bricolage Grotesque", sans-serif; font-size: clamp(2rem, 5vw, 3.2rem); margin: 0 0 8px; font-weight: 800; line-height: 1.05; }
+.servicios-top p { margin: 0; color: var(--muted); }
+.toolbar {
+  position: sticky;
+  top: 75px;
+  z-index: 20;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  margin-top: 24px;
+}
+.toolbar-inner { max-width: 1120px; margin: 0 auto; padding: 14px 24px; display: flex; flex-direction: column; gap: 12px; }
+.search {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 0 14px; min-height: 48px;
+}
+.search input {
+  flex: 1; border: 0; background: transparent; color: var(--ink);
+  font: 500 16px "Instrument Sans", sans-serif; min-height: 46px; outline: none;
+}
+.search input::placeholder { color: var(--muted); }
+.search:focus-within { border-color: var(--accent); }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto; min-height: 44px; padding: 8px 16px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--chip); color: var(--ink);
+  font: 600 14px "Instrument Sans", sans-serif; cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.catalog { max-width: 1120px; margin: 0 auto; padding: 8px 24px 40px; }
+.group { padding: 44px 0 8px; }
+.group-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 8px; }
+.group-head .n { font-family: "Bricolage Grotesque", sans-serif; font-size: 1rem; color: var(--accent); font-weight: 800; }
+.group h2 { font-family: "Bricolage Grotesque", sans-serif; font-size: clamp(1.7rem, 4vw, 2.6rem); margin: 0; font-weight: 800; line-height: 1.05; }
+.group-desc { color: var(--muted); margin: 0 0 14px 0; max-width: 60ch; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.item {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: start;
+  column-gap: 12px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  cursor: pointer;
+}
+.item:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.item .idx { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.item .name { font-size: 1.05rem; font-weight: 500; }
+.item.feature .name { font-weight: 700; }
+.item .price { display: block; margin-top: 4px; font-size: .92rem; font-weight: 700; color: var(--accent); }
+.ico { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-right: 10px; vertical-align: middle; border-radius: 9px; background: var(--chip); border: 1px solid var(--line); color: var(--ink); }
+.ico svg { width: 16px; height: 16px; }
+.pres-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 18px; }
+.pres-form label { display: grid; gap: 6px; font-weight: 600; font-size: .95rem; }
+.pres-form .full { grid-column: 1 / -1; }
+.pres-form input, .pres-form select, .pres-form textarea { font: 500 16px "Instrument Sans", sans-serif; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); width: 100%; }
+.pres-form .btn { justify-self: start; cursor: pointer; }
+.gym-wrap { max-width: 1120px; margin: 0 auto; padding: 24px; }
+.g-online { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; font-size: 14px; }
+.g-online::before { content: "● "; color: #2f8f4e; }
+.gym-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.gym-bar .btn { cursor: pointer; }
+.gym-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.gym-stat { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 14px; padding: 14px 16px; }
+.gym-stat b { display: block; font-size: 1.6rem; font-family: "Bricolage Grotesque", sans-serif; }
+.gym-stat span { color: var(--muted); font-size: 13px; }
+.gym-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.gym-tools input, .gym-tools select, .gym-form input, .gym-form select { font: 500 15px "Instrument Sans", sans-serif; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); min-height: 42px; }
+.gym-tools input { flex: 1 1 280px; }
+.gym-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: auto; }
+.gym-table { width: 100%; border-collapse: collapse; min-width: 820px; }
+.gym-table th, .gym-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.gym-table th { color: var(--muted); font-size: 13px; font-weight: 600; }
+.gym-table small { color: var(--muted); display: block; }
+.g-badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.g-vig { background: color-mix(in srgb, #2f8f4e 18%, transparent); color: #2f8f4e; }
+.g-por { background: color-mix(in srgb, #c98a00 20%, transparent); color: #c98a00; }
+.g-ven { background: color-mix(in srgb, #c23b3b 18%, transparent); color: #c23b3b; }
+.g-acts { display: flex; gap: 6px; flex-wrap: wrap; }
+.g-acts button { font: 600 13px "Instrument Sans", sans-serif; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 6px 10px; cursor: pointer; }
+.g-acts button:disabled { opacity: .45; cursor: not-allowed; }
+.g-acts button.danger { color: #c23b3b; }
+.g-pagos { margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.g-pagos h2 { margin: 0 0 8px; font-size: 1.1rem; font-family: "Bricolage Grotesque", sans-serif; }
+.g-pagos .p { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.g-pagos .p:last-child { border-bottom: 0; }
+#gym-msg { min-height: 20px; color: var(--muted); margin: 8px 0; }
+#gym-dlg, #gym-ren { border: 1px solid var(--line); border-radius: 16px; padding: 22px; background: var(--surface); color: var(--ink); width: min(440px, 92vw); }
+#gym-dlg::backdrop { background: rgba(0,0,0,.4); }
+#gym-ren::backdrop { background: rgba(0,0,0,.4); }
+.gym-form { display: grid; gap: 12px; }
+.gym-form label { display: grid; gap: 5px; font-weight: 600; font-size: 14px; }
+.gym-form .err { color: #c23b3b; min-height: 18px; font-size: 13px; margin: 0; }
+.gym-form .row { display: flex; gap: 8px; justify-content: flex-end; }
+.g-fechas { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; max-height: 210px; overflow-y: auto; padding: 4px; border: 1px solid var(--line); border-radius: 12px; }
+.g-fechas button { font: 600 12px "Instrument Sans", sans-serif; padding: 7px 6px; border-radius: 10px; border: 1px solid var(--line); background: var(--chip); color: var(--ink); cursor: pointer; line-height: 1.25; }
+.g-fechas button small { font-weight: 400; color: var(--muted); font-size: 11px; }
+.g-fechas button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.g-fechas button[aria-pressed="true"] small { color: var(--accent-ink); }
+.gym-form button { font: 600 14px "Instrument Sans", sans-serif; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 9px 14px; cursor: pointer; }
+.gym-form button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+@media (max-width: 640px) { .gym-wrap { padding: 16px; } }
+
+#pres-msg { margin: 6px 0 0 !important; font-weight: 600; }
+.prices-note { margin-top: 12px !important; font-size: .95rem; max-width: 70ch; }
+.go {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  display: grid; place-items: center; text-decoration: none;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.go:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.go svg { width: 18px; height: 18px; }
+.ej {
+  display: none;
+  grid-column: 1 / -1;
+  margin: 12px 0 2px;
+  padding: 14px;
+  background: var(--ej-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  animation: abrir .25s ease-out both;
+}
+.ej .thumb { display: block; width: 100%; max-width: 360px; height: auto; border-radius: 10px; }
+.ej .cap { margin: 10px 0 0; color: var(--muted); font-size: .95rem; }
+.ej .cap strong { color: var(--ink); font-weight: 600; }
+.item:hover .ej, .item:focus-within .ej, .item.open .ej { display: block; }
+@keyframes abrir { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.item.hidden, .group.hidden { display: none; }
+.empty { display: none; padding: 48px 0; text-align: center; color: var(--muted); }
+.empty.show { display: block; }
+
+/* Miniaturas (colores del tema) */
+.s-sur { fill: var(--surface); }
+.s-ink { fill: var(--ink); }
+.s-acc { fill: var(--accent); }
+.s-mut { fill: var(--line); }
+.s-chip { fill: var(--chip); }
+.s-bg { fill: var(--bg); }
+.s-edge { stroke: var(--line); stroke-width: 1.5; }
+
+/* Destacado */
+.spotlight {
+  background: var(--ink); color: var(--bg);
+  border-radius: 24px; padding: 36px; margin: 8px 0 0;
+  display: grid; gap: 16px;
+}
+.spotlight .eyebrow { color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin: 0; }
+.spotlight h3 { font-family: "Bricolage Grotesque", sans-serif; font-size: clamp(1.5rem, 3.5vw, 2.1rem); margin: 0; line-height: 1.1; }
+.spotlight p { margin: 0; opacity: .8; max-width: 52ch; }
+.spotlight .btn { justify-self: start; }
+
+/* Cierre */
+.cta { max-width: 1120px; margin: 24px auto 0; padding: 0 24px 72px; }
+.cta-box {
+  border: 1px solid var(--line); border-radius: 24px; padding: 40px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+  background: var(--surface);
+}
+.cta-box h2 { font-family: "Bricolage Grotesque", sans-serif; font-size: clamp(1.6rem, 4vw, 2.4rem); margin: 0 0 6px; line-height: 1.1; font-weight: 800; }
+.cta-box p { margin: 0; color: var(--muted); }
+
+footer { border-top: 1px solid var(--line); padding: 28px 24px calc(28px + env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: 14px; }
+footer .wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero > * { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
+  .hero > *:nth-child(2) { animation-delay: .08s; }
+  .hero > *:nth-child(3) { animation-delay: .16s; }
+  .hero > *:nth-child(4) { animation-delay: .24s; }
+  .hero > *:nth-child(5) { animation-delay: .32s; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 640px) {
+  .top { padding-left: 16px; padding-right: 16px; }
+  .nav a.link { display: none; }
+  .hero, .servicios-top { padding-left: 16px; padding-right: 16px; }
+  .hero { padding-top: 32px; padding-bottom: 32px; }
+  .toolbar { top: 70px; }
+  .inicio { min-height: calc(100svh - 70px); }
+  .toolbar-inner, .catalog, .cta { padding-left: 16px; padding-right: 16px; }
+  .item { grid-template-columns: 40px 1fr auto; }
+  .ej { grid-column: 1 / -1; }
+  .spotlight, .cta-box { padding: 26px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Figuras decorativas de fondo -->
+<svg class="bg-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="puntos" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle class="dots" cx="2" cy="2" r="1.6"/>
+    </pattern>
+  </defs>
+  <g class="drift">
+    <circle class="l" cx="1262" cy="128" r="170"/>
+    <circle class="l" cx="1262" cy="128" r="120"/>
+    <circle class="a" cx="1340" cy="70" r="40"/>
+  </g>
+  <g class="drift2">
+    <rect class="sq" x="880" y="60" width="64" height="64" rx="12" transform="rotate(14 912 92)"/>
+    <rect class="i" x="70" y="200" width="28" height="4" rx="2"/>
+    <rect class="i" x="82" y="188" width="4" height="28" rx="2"/>
+  </g>
+  <g class="drift">
+    <polygon class="a" points="1180,470 1232,560 1128,560"/>
+    <rect class="i" x="880" y="700" width="90" height="90" rx="18" transform="rotate(18 925 745)"/>
+    <path class="a" d="M1290 900 A 80 80 0 0 1 1450 900 Z"/>
+  </g>
+  <rect class="dots" x="40" y="520" width="250" height="190" fill="url(#puntos)"/>
+  <g class="drift2">
+    <path class="l" d="M300 800 Q 320 780 340 800 T 380 800 T 420 800 T 460 800 T 500 800" style="stroke-width:2.5"/>
+    <circle class="a" cx="700" cy="80" r="10"/>
+    <circle class="l" cx="560" cy="840" r="18"/>
+    <path class="a" transform="translate(980 240) scale(1.6)" style="opacity:.12" d="M0 40 C 30 0 90 10 100 60 S 80 130 40 120 S -20 80 0 40Z"/>
+  </g>
+</svg>
+
+
+<header class="top">
+  
+  <nav class="nav">
+    <a class="link" href="#inicio" data-go="inicio" data-nav="inicio">Inicio</a>
+    <a class="link" href="#servicios" data-go="servicios" data-nav="servicios">Servicios</a>
+    <a class="link" href="#gimnasio" data-go="gimnasio" data-nav="gimnasio" id="nav-gym" hidden>Registro de Bocetow</a>
+    <button class="btn btn-ghost" id="theme" type="button" aria-label="Cambiar tema claro u oscuro">Tema</button>
+    <a class="btn btn-primary" id="cta-top" href="#" target="_blank" rel="noopener">Pedir presupuesto</a>
+  </nav>
+</header>
+
+<!-- Página 1: portada -->
+<section class="view inicio" data-view="inicio" id="inicio">
+  <div class="hero">
+    <div class="hero-brand"><span class="mark">B</span><span>BOCETOW</span></div>
+    <p class="kicker">Catálogo de servicios digitales</p>
+    <h1 class="display">Tu idea, <span class="hl">diseñada</span> y lista para crecer.</h1>
+    <p class="lead">Desde una página web para tu negocio hasta el informe de la universidad. Todo lo que necesitas para verte profesional, en un solo equipo y con atención directa por WhatsApp.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#servicios" data-go="servicios">Ver servicios</a>
+      <a class="btn" id="cta-hero" href="#" target="_blank" rel="noopener">Hablar por WhatsApp</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>41</b><span>servicios digitales</span></div>
+      <div class="stat"><b>4</b><span>áreas de trabajo</span></div>
+      <div class="stat"><b>1</b><span>contacto directo por WhatsApp</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Página 2: servicios -->
+<section class="view" data-view="servicios" id="servicios" hidden>
+  <div class="servicios-top">
+    <h1 class="display">Lo que podemos hacer por ti</h1>
+    <p>Busca un servicio o filtra por área. Pasa el mouse sobre uno para ver un ejemplo.</p>
+    <p class="prices-note">Precios en dólares, sin IVA. La entrega normal es de 3 a 5 días. Si necesitas rápido (24 a 48 horas) se suma 30%, y si es urgente (menos de 24 horas) se suma 50%, en servicios de entrega única.</p>
+  </div>
+  <div class="toolbar" role="region" aria-label="Buscar y filtrar servicios">
+    <div class="toolbar-inner">
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar servicio</span>
+        <input id="q" type="search" placeholder="Busca un servicio: web, logo, Excel, tesis…" autocomplete="off">
+      </label>
+      <div class="chips" id="chips" role="group" aria-label="Filtrar por área"></div>
+    </div>
+  </div>
+  <main class="catalog">
+    <div id="groups"></div>
+    <p class="empty" id="empty">No encontramos ese servicio. Escríbenos y lo resolvemos a tu medida.</p>
+  </main>
+  <section class="cta">
+    <div class="cta-box">
+      <div>
+        <h2>¿No ves lo que necesitas?</h2>
+        <p>Cuéntanos tu idea y te preparamos una propuesta a medida.</p>
+      </div>
+      <a class="btn btn-primary" id="cta-bottom" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </section>
+<section class="cta" id="presupuesto">
+    <div class="cta-box" style="display:block">
+      <h2>Pide tu presupuesto</h2>
+      <p>Déjanos tus datos y te respondemos con una propuesta. También puedes escribirnos por WhatsApp.</p>
+      <form id="pres-form" class="pres-form">
+        <label>Nombre <input name="nombre" required maxlength="80" autocomplete="name"></label>
+        <label>WhatsApp <input name="whatsapp" required maxlength="20" inputmode="tel" autocomplete="tel"></label>
+        <label>Servicio <select name="servicio" id="pres-servicio" required></select></label>
+        <label>Plazo
+          <select name="plazo">
+            <option value="normal">Normal (3 a 5 días)</option>
+            <option value="rápido">Rápido (24 a 48 h, +30%)</option>
+            <option value="urgente">Urgente (menos de 24 h, +50%)</option>
+          </select>
+        </label>
+        <label>¿Necesitas base de datos? <select name="base_datos"><option value="No">No</option><option value="Sí">Sí (+$99)</option></select></label>
+        <label class="full">Cuéntanos tu idea <textarea name="descripcion" rows="3" maxlength="600"></textarea></label>
+        <button class="btn btn-primary" type="submit">Enviar solicitud</button>
+        <p id="pres-msg" role="status" class="prices-note"></p>
+      </form>
+    </div>
+  </section>
+</section>
+
+<section class="view" data-view="gimnasio" id="gimnasio" hidden>
+  <div class="servicios-top">
+    <h1 class="display">Registro de Bocetow</h1>
+    <p id="gym-hoy"></p>
+  </div>
+  <div class="gym-wrap">
+    <div class="g-online" id="gym-conectados" role="status">Administradores conectados: 0</div>
+    <div class="gym-bar">
+      <span id="gym-estado" style="color:var(--muted)"></span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="gym-permisos" type="button">Dar permisos</button>
+        <button class="btn" id="gym-export" type="button">Exportar CSV</button>
+        <button class="btn btn-primary" id="gym-nuevo" type="button">Nuevo socio</button>
+      </div>
+    </div>
+    <div class="gym-stats">
+      <div class="gym-stat"><b id="g-vig">0</b><span>Socios vigentes</span></div>
+      <div class="gym-stat"><b id="g-por">0</b><span>Vencen en 7 días</span></div>
+      <div class="gym-stat"><b id="g-asis">0</b><span>Asistencias hoy</span></div>
+      <div class="gym-stat">
+        <span>Ingresos del mes</span>
+        <input id="g-ing-in" type="number" min="0" step="0.01" aria-label="Ingresos del mes" style="display:block;width:100%;font:700 1.6rem 'Bricolage Grotesque',sans-serif;border:0;background:transparent;color:var(--ink);padding:4px 0;">
+        <small id="g-ing-reg" style="display:block;font-size:12px;color:var(--muted)"></small>
+        <button id="g-ing-reset" type="button" hidden style="font:600 12px 'Instrument Sans',sans-serif;background:none;border:0;color:var(--accent);padding:0;cursor:pointer">Usar el registro otra vez</button>
+      </div>
+      <div class="gym-stat"><b id="g-cobrar">$0.00</b><span>Por cobrar</span></div>
+    </div>
+    <div class="gym-tools">
+      <input id="g-q" type="search" placeholder="Buscar por nombre, cédula o teléfono" autocomplete="off">
+      <select id="g-fe" aria-label="Filtrar por estado">
+        <option value="">Todos los estados</option><option>Vigente</option><option>Por vencer</option><option>Vencido</option>
+      </select>
+      <select id="g-fp" aria-label="Filtrar por plan">
+        <option value="">Todos los planes</option><option>Diario</option><option>Semanal</option><option>Mensual</option><option>Trimestral</option><option>Anual</option>
+      </select>
+    </div>
+    <p id="gym-msg" role="status"></p>
+    <div class="gym-card">
+      <table class="gym-table">
+        <thead><tr><th>Socio</th><th>Teléfono</th><th>Plan</th><th>Vence</th><th>Días</th><th>Estado</th><th>Pagado / falta</th><th>Acciones</th></tr></thead>
+        <tbody id="g-rows"></tbody>
+      </table>
+    </div>
+    <p id="g-empty" class="prices-note" hidden>No hay socios con ese filtro.</p>
+    <div class="g-pagos">
+      <h2>Últimos pagos</h2>
+      <div id="g-pagos"></div>
+    </div>
+  </div>
+  <dialog id="gym-ren">
+    <form id="gym-ren-form" class="gym-form" method="dialog">
+      <h2 style="margin:0;font-size:1.2rem">Renovar membresía</h2>
+      <p id="ren-nombre" style="margin:0;font-weight:600"></p>
+      <label>Plan <input name="plan" required placeholder="Escribe el plan" autocomplete="off"></label>
+      <label>Precio acordado ($) <input name="acordado" type="number" min="0" step="0.01" required></label>
+      <label>Cobrado hoy ($) <input name="monto" type="number" min="0" step="0.01" required></label>
+      <span id="ren-info" style="color:var(--muted);font-size:13px"></span>
+      <p class="err" id="ren-err"></p>
+      <div class="row">
+        <button type="button" id="ren-cancelar">Cancelar</button>
+        <button type="submit" class="primary">Cobrar y renovar</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="gym-dlg">
+    <form id="gym-form" class="gym-form" method="dialog">
+      <h2 id="gym-dlg-title" style="margin:0;font-size:1.2rem">Nuevo socio</h2>
+      <label>Nombre completo <input name="nombre" required maxlength="80"></label>
+      <label>Número de teléfono <input name="telefono" required inputmode="tel" maxlength="15" autocomplete="tel"></label>
+      <label>Plan
+        <input name="plan" list="gym-planes" required placeholder="Escribe el plan" autocomplete="off">
+        <datalist id="gym-planes"><option value="Diario"></option><option value="Semanal"></option><option value="Mensual"></option><option value="Trimestral"></option><option value="Anual"></option></datalist>
+      </label>
+      <label>Precio acordado ($)
+        <input name="acordado" type="number" min="0" step="0.01" required>
+      </label>
+      <label>Cobrado hoy ($)
+        <input name="monto" type="number" min="0" step="0.01" required>
+        <span id="gym-monto-info" style="font-weight:400;color:var(--muted);font-size:13px"></span>
+      </label>
+      <label>Fecha de inicio
+        <input name="inicio" required placeholder="AAAA-MM-DD o DD/MM/AAAA" autocomplete="off" inputmode="numeric">
+        <div id="gym-fechas" class="g-fechas" role="group" aria-label="Elige una fecha"></div>
+        <span style="font-weight:400;color:var(--muted);font-size:13px">Escríbela o toca una fecha de la lista.</span>
+      </label>
+      <p class="err" id="gym-err"></p>
+      <div class="row">
+        <button type="button" id="gym-cancelar">Cancelar</button>
+        <button type="submit" class="primary">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© BOCETOW · Servicios digitales</span>
+    <span>Precios de referencia; el presupuesto final depende del alcance del proyecto.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Número de WhatsApp en formato internacional, sin + ni espacios. Reemplazar antes de publicar.
+  var WA_NUMBER = "593994115840";
+  var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+
+  /* ---------- Miniaturas ilustrativas (SVG, se adaptan al tema) ---------- */
+  function R(x, y, w, h, c, rx) { return '<rect class="' + c + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx || 0) + '"/>'; }
+  function C(x, y, r, c) { return '<circle class="' + c + '" cx="' + x + '" cy="' + y + '" r="' + r + '"/>'; }
+  function frame() { return R(0, 0, 320, 200, "s-sur s-edge", 12) + R(0, 0, 320, 24, "s-chip", 12) + R(0, 12, 320, 12, "s-chip") + C(14, 12, 3.5, "s-mut") + C(24, 12, 3.5, "s-mut") + C(34, 12, 3.5, "s-mut") + R(70, 7, 180, 10, "s-sur", 5); }
+
+  var T = {
+    web: function () { return frame() + R(20,40,150,14,"s-ink",4) + R(20,60,120,8,"s-mut",4) + R(20,76,70,20,"s-acc",10) + R(190,40,110,80,"s-mut",8) + R(20,122,90,58,"s-chip",8) + R(115,122,90,58,"s-chip",8) + R(210,122,90,58,"s-chip",8); },
+    landing: function () { return frame() + R(20,38,220,22,"s-ink",5) + R(20,66,180,22,"s-ink",5) + R(20,98,190,7,"s-mut",3) + R(20,116,90,26,"s-acc",13) + R(170,96,130,92,"s-mut",10); },
+    tienda: function () {
+      var s = frame() + R(20,34,280,10,"s-chip",4) + R(240,30,60,18,"s-acc",9);
+      for (var i = 0; i < 4; i++) { var x = 20 + i * 72; s += R(x,56,62,70,"s-chip",6) + R(x,132,46,8,"s-acc",3) + R(x,146,50,6,"s-mut",3) + R(x,158,36,6,"s-mut",3); }
+      return s;
+    },
+    cat: function () {
+      var s = frame();
+      for (var i = 0; i < 6; i++) { var x = 20 + (i % 3) * 98, y = 36 + Math.floor(i / 3) * 80; s += R(x,y,88,72,"s-chip",8) + R(x+6,y+6,76,40,"s-mut",6) + R(x+6,y+54,50,6,"s-ink",3) + R(x+6,y+64,30,4,"s-acc",2); }
+      return s;
+    },
+    portafolio: function () { return frame() + R(20,36,80,70,"s-acc",6) + R(106,36,110,44,"s-ink",6) + R(222,36,78,70,"s-mut",6) + R(106,86,110,84,"s-chip",6) + R(20,112,80,72,"s-chip",6) + R(222,112,78,72,"s-ink",6); },
+    menu: function () {
+      var s = R(0,0,320,200,"s-sur s-edge",12) + R(24,26,130,14,"s-ink",4);
+      for (var i = 0; i < 5; i++) { var y = 60 + i * 26; s += R(24,y,120,7,"s-ink",3) + R(150,y+3,40,2,"s-mut",1) + R(196,y,30,7,"s-acc",3); }
+      return s + C(276,126,32,"s-mut") + C(276,126,22,"s-chip");
+    },
+    reservas: function () {
+      var s = R(0,0,320,200,"s-sur s-edge",12) + R(20,18,280,24,"s-ink",6);
+      for (var r = 0; r < 4; r++) for (var c = 0; c < 7; c++) { s += R(20 + c * 40, 52 + r * 34, 32, 26, (r === 1 && c === 3) ? "s-acc" : "s-chip", 5); }
+      return s;
+    },
+    wa: function () { return R(0,0,320,200,"s-sur s-edge",12) + R(24,60,90,10,"s-ink",4) + R(24,78,70,6,"s-mut",3) + R(24,92,80,6,"s-mut",3) + R(150,14,120,172,"s-ink",18) + R(158,30,104,140,"s-sur",8) + R(164,40,56,14,"s-chip",7) + R(184,62,70,14,"s-acc",7) + R(164,84,46,14,"s-chip",7) + R(164,106,60,14,"s-chip",7) + C(246,156,20,"s-acc") + C(246,156,8,"s-bg"); },
+    movil: function () { return R(0,0,320,200,"s-sur s-edge",12) + R(30,14,96,172,"s-ink",16) + R(37,26,82,148,"s-sur",8) + R(44,36,68,16,"s-chip",4) + R(44,60,68,40,"s-mut",6) + R(44,108,50,8,"s-ink",3) + R(44,122,68,6,"s-mut",3) + R(44,134,60,6,"s-mut",3) + R(44,150,68,14,"s-acc",7) + R(150,34,150,100,"s-ink",8) + R(156,40,138,88,"s-sur",4) + R(160,46,60,8,"s-acc",3) + R(160,62,120,30,"s-chip",4) + R(160,98,80,6,"s-mut",3) + R(215,134,20,10,"s-ink") + R(195,144,60,6,"s-ink",3); },
+    dominio: function () { return frame() + R(176,7,40,10,"s-acc",5) + R(40,70,240,14,"s-ink",4) + R(40,92,160,8,"s-mut",4) + R(40,110,220,70,"s-chip",8); },
+    seo: function () { return R(0,0,320,200,"s-sur s-edge",12) + R(24,20,272,26,"s-chip",13) + R(36,30,120,6,"s-mut",3) + R(18,58,284,58,"s-bg s-edge",8) + R(30,68,150,8,"s-acc",3) + R(30,82,100,5,"s-mut",2) + R(30,94,230,5,"s-mut",2) + R(30,130,130,7,"s-ink",3) + R(30,143,90,5,"s-mut",2) + R(30,155,220,5,"s-mut",2); },
+    form: function () { var s = R(0,0,320,200,"s-sur s-edge",12); for (var i = 0; i < 3; i++) { var y = 20 + i * 40; s += R(40,y,60,5,"s-mut",2) + R(40,y+8,240,22,"s-chip",6); } return s + R(40,150,120,26,"s-acc",13); },
+    banner: function () { return R(10,40,300,120,"s-ink",10) + R(30,66,170,16,"s-bg",5) + R(30,90,120,10,"s-acc",4) + R(30,116,84,26,"s-acc",13) + R(214,58,80,84,"s-mut",10); },
+    ad: function () { return R(60,8,200,184,"s-acc",14) + R(80,36,160,16,"s-ink",5) + R(80,60,120,16,"s-ink",5) + C(160,124,24,"s-sur") + R(96,160,128,20,"s-ink",10); },
+    flyer: function () { return R(90,8,140,184,"s-sur s-edge",6) + R(102,20,116,30,"s-acc",4) + R(102,62,100,6,"s-mut",3) + R(102,74,84,6,"s-mut",3) + R(102,86,92,6,"s-mut",3) + R(102,112,46,34,"s-ink",4) + R(160,112,40,40,"s-ink",3) + R(166,118,10,10,"s-bg",1) + R(184,118,10,10,"s-bg",1) + R(166,136,10,10,"s-bg",1) + R(184,134,10,10,"s-bg",1); },
+    contenido: function () {
+      var cls = ["s-acc","s-chip","s-ink","s-mut","s-chip","s-acc","s-mut","s-ink","s-chip"];
+      var s = R(14,60,70,10,"s-ink",5) + R(14,78,50,8,"s-mut",4) + R(240,120,60,10,"s-acc",5) + R(100,6,120,188,"s-ink",18) + R(108,20,104,160,"s-sur",6);
+      for (var r = 0; r < 3; r++) for (var c = 0; c < 3; c++) { s += R(114 + c * 32, 28 + r * 32, 28, 28, cls[r * 3 + c], 4); }
+      return s + R(108,140,104,8,"s-chip",4);
+    },
+    identidad: function () { return R(0,0,320,200,"s-sur s-edge",12) + C(60,56,24,"s-ink") + C(120,56,24,"s-acc") + C(180,56,24,"s-mut") + C(240,56,24,"s-chip") + C(160,130,26,"s-ink") + C(160,130,12,"s-acc") + R(120,166,80,8,"s-ink",4) + R(136,180,48,5,"s-mut",2); },
+    logo: function () { return R(0,0,320,200,"s-sur s-edge",12) + C(160,88,56,"s-ink") + C(160,88,30,"s-acc") + C(160,88,12,"s-bg") + R(110,160,100,10,"s-ink",5) + R(132,176,56,5,"s-mut",2); },
+    tarjeta: function () { return R(0,0,320,200,"s-chip",12) + R(40,44,240,112,"s-sur s-edge",10) + R(40,44,8,112,"s-acc",4) + R(64,70,110,12,"s-ink",4) + R(64,90,70,7,"s-acc",3) + R(64,116,110,5,"s-mut",2) + R(64,128,90,5,"s-mut",2) + R(210,70,50,50,"s-ink",4) + R(216,76,14,14,"s-bg",2) + R(236,76,14,14,"s-bg",2) + R(216,96,14,14,"s-bg",2) + R(236,100,14,14,"s-bg",2); },
+    afiche: function () { return R(100,8,120,184,"s-acc",4) + R(114,26,92,22,"s-ink",4) + R(114,54,70,22,"s-ink",4) + C(160,118,22,"s-sur") + R(114,150,92,6,"s-ink",3) + R(114,162,64,6,"s-ink",3) + R(114,176,80,6,"s-bg",3); },
+    foto: function () { return R(10,20,150,160,"s-mut",10) + R(160,20,150,160,"s-ink",10) + C(235,90,20,"s-acc") + R(24,28,44,10,"s-ink",4) + R(176,28,50,10,"s-acc",4); },
+    invit: function () { var s = R(70,10,180,180,"s-sur s-edge",10) + R(120,28,80,4,"s-acc",2) + R(96,46,128,16,"s-ink",5) + R(124,72,72,6,"s-mut",3); for (var i = 0; i < 4; i++) { s += R(84 + i * 42, 92, 34, 40, "s-chip", 6) + R(92 + i * 42, 104, 18, 10, "s-ink", 2); } return s + R(120,152,80,20,"s-acc",10); },
+    doc: function () { var s = R(90,6,140,188,"s-sur s-edge",4) + R(104,20,70,10,"s-ink",3); for (var i = 0; i < 3; i++) s += R(104,40 + i * 12,110,4,"s-mut",2); for (var j = 0; j < 8; j++) s += R(104,80 + j * 10,112,4,"s-mut",2); return s + R(200,176,16,4,"s-mut",2); },
+    pdf: function () { return R(116,18,120,164,"s-chip s-edge",4) + R(92,10,120,164,"s-sur s-edge",4) + R(104,30,96,6,"s-mut",2) + R(104,44,80,6,"s-mut",2) + R(104,58,90,6,"s-mut",2) + R(104,138,56,20,"s-acc",4) + R(180,52,16,12,"s-ink",3); },
+    excel: function () { var s = R(16,20,288,160,"s-sur s-edge",6) + R(16,20,288,22,"s-acc",6) + R(20,46,64,20,"s-chip",2) + R(92,74,64,20,"s-chip",2) + R(164,102,64,20,"s-chip",2) + R(16,154,288,24,"s-chip"); for (var c = 1; c < 4; c++) s += R(16 + c * 72, 42, 1.5, 136, "s-mut"); for (var r = 0; r < 5; r++) s += R(16, 42 + r * 28, 288, 1.5, "s-mut"); return s; },
+    ppt: function () { var s = R(30,22,260,156,"s-sur s-edge",6) + R(30,22,260,36,"s-ink",6) + R(50,36,150,10,"s-bg",3) + R(192,76,88,90,"s-chip",6); for (var i = 0; i < 3; i++) s += C(52,84 + i * 22,3,"s-acc") + R(62,81 + i * 22,120,6,"s-mut",3); return s; },
+    cv: function () { return R(60,8,200,184,"s-sur s-edge",6) + C(100,50,22,"s-mut") + R(134,40,100,12,"s-ink",4) + R(134,58,70,7,"s-acc",3) + R(80,94,70,7,"s-ink",3) + R(80,108,160,4,"s-mut",2) + R(80,118,150,4,"s-mut",2) + R(80,128,120,4,"s-mut",2) + R(80,146,70,7,"s-ink",3) + R(80,160,160,4,"s-mut",2) + R(80,170,130,4,"s-mut",2); },
+    bd: function () { var s = frame() + R(20,34,280,18,"s-ink",4); for (var r = 0; r < 5; r++) { var y = 58 + r * 24; s += R(20,y,280,18,r % 2 ? "s-bg" : "s-chip",3) + R(28,y+6,60,6,"s-mut",2) + R(110,y+6,80,6,"s-mut",2) + R(210,y+6,50,6,"s-acc",2); } return s; },
+    caratula: function () { return R(70,8,180,184,"s-sur s-edge",6) + C(160,44,18,"s-ink") + C(160,44,8,"s-acc") + R(100,80,120,12,"s-acc",3) + R(112,100,96,10,"s-ink",3) + R(122,116,76,8,"s-mut",3) + R(110,144,100,5,"s-mut",2) + R(110,156,80,5,"s-mut",2) + R(110,168,90,5,"s-mut",2); }
+  };
+
+  function thumb(k) { return '<svg class="thumb" viewBox="0 0 320 200" role="img" aria-hidden="true">' + T[k]() + '</svg>'; }
+
+  /* ---------- Servicios: [nombre, ejemplo, miniatura] ---------- */
+  var areas = [
+    { id: "web", name: "Diseño y desarrollo web", desc: "Páginas, tiendas y sistemas que trabajan por ti las 24 horas.",
+      items: [
+        ["Creación de base de datos", "Base de datos para un negocio con clientes, pedidos e inventario, conectada a su página web.", "bd", "$99 · pago único, se cobra aparte"],
+        ["Creación de páginas web empresariales", "Sitio de una constructora con proyectos realizados, servicios y formulario de cotización.", "web", "Desde $349 · base de datos opcional +$99"],
+        ["Desarrollo de páginas web para emprendimientos", "Página de una marca de velas artesanales con fotos del producto y pedidos por WhatsApp.", "landing", "Desde $199"],
+        ["Diseño de tiendas virtuales (e-commerce)", "Tienda de ropa con catálogo, carrito de compras, pagos en línea y seguimiento del pedido.", "tienda", "Desde $499 · base de datos incluida aparte +$99"],
+        ["Creación de páginas web personales", "Presentación de una diseñadora con sus trabajos, su perfil y datos de contacto.", "cv", "Desde $129"],
+        ["Desarrollo de landing pages", "Página de una sola pantalla para un curso de inglés, con un botón de inscripción.", "landing", "Desde $149"],
+        ["Diseño de páginas web institucionales", "Sitio de una cooperativa con misión, noticias, transparencia y contacto.", "web", "Desde $399"],
+        ["Creación de catálogos digitales interactivos", "Catálogo de muebles con fichas que se amplían y filtros por categoría.", "cat", "Desde $199 · base de datos opcional +$99"],
+        ["Desarrollo de portafolios profesionales", "Portafolio de un fotógrafo con galería por tipo de trabajo y formulario para contratarlo.", "portafolio", "Desde $129"],
+        ["Creación de páginas web educativas", "Sitio de un colegio con calendario de actividades, comunicados y materiales de estudio.", "web", "Desde $299"],
+        ["Diseño de páginas web para restaurantes", "Página de un restaurante con carta de platos, precios y reserva de mesa.", "menu", "Desde $249"],
+        ["Creación de páginas web para negocios locales", "Sitio de una ferretería con horario, ubicación en el mapa y botón para llamar.", "web", "Desde $199"],
+        ["Desarrollo de sistemas de reservas y citas", "Agenda para una clínica dental donde el paciente elige servicio, fecha y hora.", "reservas", "Desde $349 · base de datos incluida aparte +$99"],
+        ["Integración de WhatsApp en páginas web", "Botón flotante que abre una conversación con el cliente con un solo clic.", "wa", "$39"],
+        ["Diseño web adaptable a celulares y computadoras", "Un menú que se transforma en botón desplegable en el celular y es fácil de tocar.", "movil", "Incluido en cualquier web"],
+        ["Mantenimiento y actualización de páginas web", "Cambio mensual de precios, fotos de productos y textos de la portada.", "web", "$25 al mes"],
+        ["Registro y configuración de dominios y hosting", "Compra del dominio minegocio.com y configuración del correo con ese nombre.", "dominio", "$20 de gestión · dominio y hosting aparte"],
+        ["Optimización y posicionamiento SEO", "Ajustes en títulos y textos para que el negocio aparezca en Google al buscar “pastelería en mi ciudad”.", "seo", "Desde $80 inicial · $35 al mes"],
+        ["Creación de formularios y sistemas de contacto", "Formulario que envía los mensajes directo al correo del negocio con confirmación automática.", "form", "$29"]
+      ]},
+    { id: "marketing", name: "Publicidad y marketing digital", desc: "Anuncios y piezas que captan clientes en redes y en tu web.",
+      items: [
+        ["Diseño de publicidad para páginas web", "Bloque promocional en la portada con la oferta del mes y un botón de compra.", "banner", "$20"],
+        ["Creación de anuncios comerciales", "Guion y diseño de un anuncio de 15 segundos para presentar un producto nuevo.", "ad", "$30"],
+        ["Diseño de banners publicitarios", "Banner horizontal para la web con la promoción de fin de semana y una frase corta.", "banner", "$15"],
+        ["Publicidad para Facebook e Instagram", "Anuncio de una promoción de fin de semana con imagen llamativa y texto breve.", "ad", "$60 al mes · sin inversión en anuncios"],
+        ["Diseño de flyers promocionales", "Volante de un evento de un día con fecha, lugar y código QR para inscribirse.", "flyer", "$15"],
+        ["Creación de contenido para redes sociales", "Plan mensual de publicaciones con imágenes, textos y horarios sugeridos.", "contenido", "$89 al mes · 8 publicaciones"],
+        ["Diseño de identidad corporativa", "Manual de colores, tipografías y uso del logo para que la marca se vea igual en todo.", "identidad", "$249"],
+        ["Creación de logotipos", "Logo para una marca de café con versiones en color, en blanco y negro y en fondo oscuro.", "logo", "$79"]
+      ]},
+    { id: "grafico", name: "Diseño gráfico", desc: "Identidad visual y material impreso o digital con criterio.",
+      items: [
+        ["Diseño de tarjetas de presentación", "Tarjeta con nombre, cargo, datos de contacto y un código QR que lleva a tu portafolio.", "tarjeta", "$12"],
+        ["Diseño de afiches y carteles", "Afiche para una feria escolar con colores llamativos, fecha y datos clave bien visibles.", "afiche", "$15"],
+        ["Diseño de catálogos comerciales", "Catálogo impreso de 12 páginas para una tienda de muebles, con fotos y precios.", "cat", "$45"],
+        ["Diseño de menús digitales", "Menú de cafetería en formato digital, con código QR en la mesa y fotos de los platos.", "menu", "$35"],
+        ["Edición y retoque de imágenes", "Foto de producto con fondo blanco, color corregido y brillo ajustado.", "foto", "$8 por imagen · paquete de 5 por $30"],
+        ["Creación de invitaciones digitales", "Invitación de cumpleaños con cuenta regresiva y confirmación de asistencia.", "invit", "$12"]
+      ]},
+    { id: "academico", name: "Documentos y servicios académicos", desc: "Trabajos, hojas de cálculo y presentaciones listos para entregar.",
+      items: [
+        ["Elaboración de documentos Word", "Informe con portada, índice automático y numeración de páginas, listo para imprimir.", "doc", "Desde $6 · informe estándar $15"],
+        ["Creación y edición de PDF", "Contrato unido con sus anexos en un solo PDF y protegido con contraseña.", "pdf", "$3"],
+        ["Elaboración de hojas de cálculo Excel", "Control de ingresos y gastos mensuales con totales y gráficos que se actualizan solos.", "excel", "Desde $12"],
+        ["Creación de presentaciones PowerPoint", "Presentación de 10 diapositivas para exponer un proyecto, con diseño limpio y esquema claro.", "ppt", "$10 · hasta 10 diapositivas"],
+        ["Desarrollo de proyectos académicos", "Proyecto de ingeniería con planteamiento, desarrollo, resultados y conclusiones.", "doc", "Desde $40"],
+        ["Elaboración de informes y trabajos", "Trabajo de investigación con introducción, marco teórico, conclusiones y bibliografía.", "doc", "Desde $15"],
+        ["Diseño de portadas y carátulas", "Carátula con el logo de la universidad, nombre de la materia y datos del grupo.", "caratula", "$3"],
+        ["Elaboración de hojas de vida", "Currículum ordenado por secciones, con perfil profesional y experiencia destacada.", "cv", "Desde $15"]
+      ]}
+  ];
+
+  var ICONS = {
+    monitor: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+    cart: '<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11l2-8H6.5"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+    grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    image: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 16l-5-5-8 9"/>',
+    calendar: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',
+    chat: '<path d="M4 5h16v11H9l-5 4z"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    megaphone: '<path d="M3 10v4h4l8 4V6L7 10z"/><path d="M18 8a4 4 0 0 1 0 8"/>',
+    share: '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/>',
+    palette: '<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-2s-.8-1.5-.5-2.5 1-1.5 2.5-1.5H18a3 3 0 0 0 3-3c0-5-4-9-9-9z"/>',
+    star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+    card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+    gift: '<rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M3 12h18M12 8v13"/><path d="M12 8c-2-3-6-3-6 0s6 0 6 0c2-3 6-3 6 0s-6 0-6 0"/>',
+    file: '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h7M9 17h7"/>',
+    table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>',
+    slides: '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4M8 21h8"/>',
+    database: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>'
+  };
+  var ICON_OF = { bd: "database", web: "monitor", landing: "monitor", tienda: "cart", cv: "user", cat: "grid", portafolio: "image", menu: "file", reservas: "calendar", wa: "chat", movil: "monitor", dominio: "globe", seo: "search", form: "file", banner: "megaphone", ad: "megaphone", flyer: "card", contenido: "share", identidad: "palette", logo: "star", tarjeta: "card", afiche: "image", foto: "image", invit: "gift", doc: "file", pdf: "file", excel: "table", ppt: "slides", caratula: "file" };
+  function iconHTML(tpl) {
+    var key = ICON_OF[tpl] || "file";
+    return '<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICONS[key] + '</svg></span>';
+  }
+
+  var FEATURED = "Creación de páginas web empresariales";
+  var state = { area: "all", q: "" };
+
+  function waLink(text) { return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text); }
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+  /* ---------- Filtros ---------- */
+  var chipsEl = document.getElementById("chips");
+  var all = [{ id: "all", name: "Todos" }].concat(areas.map(function (a) { return { id: a.id, name: a.name }; }));
+  chipsEl.innerHTML = all.map(function (c) {
+    return '<button class="chip" type="button" data-area="' + c.id + '" aria-pressed="' + (c.id === "all") + '">' + esc(c.name) + '</button>';
+  }).join("");
+
+  /* ---------- Grupos y servicios ---------- */
+  var n = 0;
+  var groupsEl = document.getElementById("groups");
+  groupsEl.innerHTML = areas.map(function (a, gi) {
+    var rows = a.items.map(function (row) {
+      n++;
+      var it = row[0], ej = row[1], tpl = row[2], price = row[3] || "";
+      var num = String(n).padStart(2, "0");
+      var feat = it === FEATURED ? " feature" : "";
+      return '<li class="item' + feat + '" tabindex="0" data-text="' + esc((it + " " + ej).toLowerCase()) + '">' +
+        '<span class="idx">' + num + '</span>' +
+        '<span class="name">' + iconHTML(tpl) + esc(it) + (price ? '<span class="price">' + esc(price) + '</span>' : '') + '</span>' +
+        '<a class="go" href="' + waLink("Hola, me interesa el servicio: " + it) + '" target="_blank" rel="noopener" aria-label="Pedir presupuesto: ' + esc(it) + '">' + ARROW + '</a>' +
+        '<div class="ej">' + thumb(tpl) + '<p class="cap"><strong>Ejemplo:</strong> ' + esc(ej) + '</p></div>' +
+        '</li>';
+    }).join("");
+    var spotlight = gi === 0
+      ? '<div class="spotlight"><p class="eyebrow">Servicio principal</p><h3>Tu sitio web, a medida para tu negocio.</h3><p>Desde la idea hasta el dominio y el posicionamiento en Google. Diseño adaptable a celular y computadora. Desde $349, y con base de datos desde $448.</p><a class="btn btn-primary" href="' + waLink("Hola, quiero cotizar una página web") + '" target="_blank" rel="noopener">Cotizar mi página web</a></div>'
+      : '';
+    return '<section class="group" data-area="' + a.id + '">' +
+      '<div class="group-head"><span class="n">0' + (gi + 1) + '</span><h2>' + esc(a.name) + '</h2></div>' +
+      '<p class="group-desc">' + esc(a.desc) + '</p>' +
+      spotlight +
+      '<ul class="list">' + rows + '</ul>' +
+      '</section>';
+  }).join("");
+
+  // Tocar un servicio muestra u oculta su ejemplo (pantallas táctiles)
+  groupsEl.addEventListener("click", function (e) {
+    if (e.target.closest(".go")) return;
+    var li = e.target.closest(".item");
+    if (li) li.classList.toggle("open");
+  });
+  groupsEl.addEventListener("keydown", function (e) {
+    if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("item")) {
+      e.preventDefault();
+      e.target.classList.toggle("open");
+    }
+  });
+
+  /* ---------- Búsqueda ---------- */
+  var qEl = document.getElementById("q");
+  var emptyEl = document.getElementById("empty");
+
+  function apply() {
+    var q = state.q.trim().toLowerCase();
+    var visible = 0;
+    document.querySelectorAll(".group").forEach(function (g) {
+      var areaOk = state.area === "all" || g.getAttribute("data-area") === state.area;
+      var anyShown = false;
+      g.querySelectorAll(".item").forEach(function (li) {
+        var show = areaOk && (!q || li.getAttribute("data-text").indexOf(q) !== -1);
+        li.classList.toggle("hidden", !show);
+        if (show) { anyShown = true; visible++; }
+      });
+      var sp = g.querySelector(".spotlight");
+      if (sp) sp.style.display = (areaOk && !q) ? "" : "none";
+      g.classList.toggle("hidden", !anyShown);
+    });
+    emptyEl.classList.toggle("show", visible === 0);
+  }
+
+  chipsEl.addEventListener("click", function (e) {
+    var b = e.target.closest(".chip");
+    if (!b) return;
+    state.area = b.getAttribute("data-area");
+    chipsEl.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", String(c === b)); });
+    apply();
+  });
+  qEl.addEventListener("input", function () { state.q = qEl.value; apply(); });
+
+  /* ---------- Dos páginas en la misma pestaña ---------- */
+  var views = document.querySelectorAll("[data-view]");
+  var navLinks = document.querySelectorAll("[data-nav]");
+
+  function go(v) {
+    views.forEach(function (el) { el.hidden = el.getAttribute("data-view") !== v; });
+    navLinks.forEach(function (a) {
+      if (a.getAttribute("data-nav") === v) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+  // Navegación dentro de la misma pestaña, sin depender del hash de la URL
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-go]");
+    if (!a) return;
+    e.preventDefault();
+    go(a.getAttribute("data-go"));
+  });
+  go("inicio");
+
+  /* ---------- Enlaces de WhatsApp ---------- */
+  var general = waLink("Hola, quiero información sobre sus servicios digitales");
+  document.getElementById("cta-top").href = general;
+  document.getElementById("cta-hero").href = general;
+  document.getElementById("cta-bottom").href = general;
+
+  /* ---------- Solicitudes de presupuesto (se guardan en la base de datos si el visitante puede escribir) ---------- */
+  var presForm = document.getElementById("pres-form");
+  var presSel = document.getElementById("pres-servicio");
+  var presMsg = document.getElementById("pres-msg");
+  presSel.innerHTML = '<option value="">Elige un servicio</option>' + areas.map(function (a) {
+    return '<optgroup label="' + esc(a.name) + '">' + a.items.map(function (row) {
+      return '<option value="' + esc(row[0]) + '">' + esc(row[0]) + '</option>';
+    }).join("") + '</optgroup>';
+  }).join("");
+
+  function setPresMsg(t) { presMsg.textContent = t; }
+
+  function presWhatsAppLink(text) {
+    var a = document.createElement("a");
+    a.href = waLink(text);
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.className = "btn btn-primary";
+    a.style.marginTop = "10px";
+    a.textContent = "Enviar por WhatsApp";
+    return a;
+  }
+
+  presForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = new FormData(presForm);
+    var rec = {
+      nombre: String(f.get("nombre") || "").trim(),
+      whatsapp: String(f.get("whatsapp") || "").trim(),
+      servicio: String(f.get("servicio") || ""),
+      plazo: String(f.get("plazo") || "normal"),
+      base_datos: String(f.get("base_datos") || "No"),
+      descripcion: String(f.get("descripcion") || "").trim(),
+      estado: "Nueva",
+      creada: new Date().toISOString()
+    };
+    if (!rec.servicio) { setPresMsg("Elige el servicio que necesitas."); return; }
+    setPresMsg("Enviando tu solicitud...");
+    presMsg.textContent = "Enviando tu solicitud...";
+    var text = "Hola, quiero pedir presupuesto. Nombre: " + rec.nombre + ". WhatsApp: " + rec.whatsapp +
+      ". Servicio: " + rec.servicio + ". Plazo: " + rec.plazo + ". Base de datos: " + rec.base_datos + ". " + rec.descripcion;
+    var dbP = (window.claude && typeof claude.use === "function") ? Promise.resolve(claude.use("db")) : Promise.resolve(null);
+    dbP.then(function (db) {
+      if (!db) throw new Error("sin-base-de-datos");
+      return db.collection("solicitudes").add(rec);
+    }).then(function () {
+      presForm.reset();
+      presMsg.textContent = "¡Listo! Tu solicitud quedó guardada y te responderemos pronto.";
+    }).catch(function () {
+      presMsg.textContent = "No pudimos guardar tu solicitud en línea. Envíala por WhatsApp y te respondemos igual:";
+      presMsg.appendChild(presWhatsAppLink(text));
+    });
+  });
+
+  /* ---------- Registro de Bocetow: socios en la misma base de datos de la página (solo administradores) ---------- */
+  var GPLANES = { Diario: { precio: 2, dias: 1 }, Semanal: { precio: 8, dias: 7 }, Mensual: { precio: 25, dias: 30 }, Trimestral: { precio: 65, dias: 90 }, Anual: { precio: 220, dias: 365 } };
+  var G = { socios: [], pagos: [], asist: [], ajustes: [], db: null, editId: null, armedId: null, armedTimer: null, room: null, user: null, meId: null };
+  function gPad(n) { return (n < 10 ? "0" : "") + n; }
+  function gToday() { var d = new Date(); return d.getFullYear() + "-" + gPad(d.getMonth() + 1) + "-" + gPad(d.getDate()); }
+  function gAdd(str, n) { var d = new Date(str + "T12:00:00"); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + gPad(d.getMonth() + 1) + "-" + gPad(d.getDate()); }
+  function gDiff(a, b) { return Math.round((new Date(a + "T12:00:00") - new Date(b + "T12:00:00")) / 86400000); }
+  function gMoney(n) { return "$" + Number(n).toFixed(2); }
+  function gNormFecha(t) {
+    var x = String(t || "").trim(), m;
+    if ((m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(x))) return m[1] + "-" + gPad(+m[2]) + "-" + gPad(+m[3]);
+    if ((m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(x))) return m[3] + "-" + gPad(+m[2]) + "-" + gPad(+m[1]);
+    return null;
+  }
+  function gFillFechas() {
+    var cont = document.getElementById("gym-fechas");
+    var form = document.getElementById("gym-form");
+    var hoy = gToday();
+    var actual = form.inicio.value;
+    var html = "";
+    for (var i = -7; i <= 30; i++) {
+      var iso = gAdd(hoy, i);
+      var lbl = new Date(iso + "T12:00:00").toLocaleDateString("es-EC", { weekday: "short", day: "numeric", month: "short" });
+      var pres = iso === actual ? "true" : "false";
+      html += '<button type="button" data-fecha="' + iso + '" aria-pressed="' + pres + '">' + esc(lbl) + (i === 0 ? " · hoy" : "") + '<br><small>' + iso + '</small></button>';
+    }
+    cont.innerHTML = html;
+    cont.onclick = function (e) {
+      var b = e.target.closest("button[data-fecha]");
+      if (!b) return;
+      form.inicio.value = b.getAttribute("data-fecha");
+      Array.prototype.forEach.call(cont.querySelectorAll("button[data-fecha]"), function (x) {
+        x.setAttribute("aria-pressed", String(x === b));
+      });
+    };
+  }
+  function gNormPlan(t) {
+    var x = String(t || "").trim().toLowerCase();
+    for (var k in GPLANES) { if (k.toLowerCase() === x) return k; }
+    return null;
+  }
+  function gMsg(t) { document.getElementById("gym-msg").textContent = t; }
+  function gEstado(s) {
+    var d = gDiff(s.vence, gToday());
+    if (d < 0) return { txt: "Vencido", cls: "g-ven", dias: d };
+    if (d <= 7) return { txt: "Por vencer", cls: "g-por", dias: d };
+    return { txt: "Vigente", cls: "g-vig", dias: d };
+  }
+  function gDocId(d) { return d.id || (d.ref && d.ref.id) || ""; }
+
+  function gRender() {
+    var hoy = gToday();
+    document.getElementById("gym-hoy").textContent = "Hoy es " + new Date().toLocaleDateString("es-EC", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    var vig = 0, por = 0;
+    G.socios.forEach(function (s) { var e = gEstado(s); if (e.cls === "g-vig") vig++; if (e.cls === "g-por") por++; });
+    var mes = hoy.slice(0, 7);
+    var ing = G.pagos.filter(function (p) { return String(p.fecha).slice(0, 7) === mes; }).reduce(function (a, p) { return a + Number(p.monto || 0); }, 0);
+    var asis = G.asist.filter(function (a) { return a.fecha === hoy; }).length;
+    document.getElementById("g-vig").textContent = vig;
+    document.getElementById("g-por").textContent = por;
+    document.getElementById("g-asis").textContent = asis;
+    var ajuste = G.ajustes.find(function (a) { return a.id === "ingresos-" + mes; });
+    var inEl = document.getElementById("g-ing-in");
+    if (document.activeElement !== inEl) inEl.value = ajuste ? Number(ajuste.monto) : ing.toFixed(2);
+    document.getElementById("g-ing-reg").textContent = "Registro de cobros: " + gMoney(ing) + (ajuste ? " · cambiado a mano" : "");
+    document.getElementById("g-ing-reset").hidden = !ajuste;
+    var porCobrar = G.socios.reduce(function (acc, x) { return acc + Math.max(0, gSaldo(x)); }, 0);
+    var sub = document.getElementById("g-cobrar");
+    sub.textContent = gMoney(porCobrar);
+    sub.style.color = porCobrar > 0 ? "#c98a00" : "var(--muted)";
+
+    var q = document.getElementById("g-q").value.trim().toLowerCase();
+    var fe = document.getElementById("g-fe").value, fp = document.getElementById("g-fp").value;
+    var list = G.socios.filter(function (s) {
+      var e = gEstado(s);
+      if (fe && e.txt !== fe) return false;
+      if (fp && s.plan !== fp) return false;
+      if (q && (String(s.nombre) + " " + String(s.telefono || "")).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    document.getElementById("g-empty").hidden = list.length > 0;
+    document.getElementById("g-rows").innerHTML = list.map(function (s) {
+      var e = gEstado(s);
+      var puede = e.cls !== "g-ven";
+      return '<tr>' +
+        '<td><strong>' + esc(s.nombre) + '</strong></td>' +
+        '<td>' + esc(s.telefono || "") + '</td><td>' + esc(s.plan) + '</td><td>' + esc(s.vence) + '</td><td>' + e.dias + '</td>' +
+        '<td><span class="g-badge ' + e.cls + '">' + e.txt + '</span></td>' +
+        '<td>' + gSaldoTxt(s) + '</td>' +
+        '<td><div class="g-acts">' +
+          '<button data-gact="entrada" data-id="' + esc(s.id) + '"' + (puede ? '' : ' disabled title="Membresía vencida"') + '>Entrada</button>' +
+          '<button data-gact="renovar" data-id="' + esc(s.id) + '">Renovar</button>' +
+          '<button data-gact="editar" data-id="' + esc(s.id) + '">Editar</button>' +
+          '<button class="danger" data-gact="eliminar" data-id="' + esc(s.id) + '">' + (G.armedId === s.id ? 'Confirmar' : 'Eliminar') + '</button>' +
+        '</div></td></tr>';
+    }).join("");
+
+    var last = G.pagos.slice().sort(function (a, b) { return String(a.fecha) < String(b.fecha) ? 1 : -1; }).slice(0, 6);
+    document.getElementById("g-pagos").innerHTML = last.length ? last.map(function (p) {
+      var s = G.socios.find(function (x) { return x.id === p.socioId; });
+      var aviso = "";
+      return '<div class="p"><span>' + esc(s ? s.nombre : "Socio eliminado") + ' · ' + esc(p.plan) + '</span><span>' + esc(p.fecha) + ' · ' + gMoney(p.monto) + '</span></div>';
+    }).join("") : '<div class="p">Aún no hay pagos.</div>';
+  }
+
+  function gSubscribe() {
+    var err = function () { gMsg("No se pudo leer el registro de gimnasio."); };
+    G.db.collection("registro_socios").onSnapshot(function (snap) {
+      G.socios = snap.docs.map(function (d) { return Object.assign({ id: gDocId(d) }, d.data()); });
+      gRender();
+    }, err);
+    G.db.collection("registro_pagos").onSnapshot(function (snap) {
+      G.pagos = snap.docs.map(function (d) { return d.data(); });
+      gRender();
+    }, err);
+    G.db.collection("registro_ajustes").onSnapshot(function (snap) {
+      G.ajustes = snap.docs.map(function (d) { return Object.assign({ id: gDocId(d) }, d.data()); });
+      gRender();
+    }, err);
+    G.db.collection("registro_asistencias").onSnapshot(function (snap) {
+      G.asist = snap.docs.map(function (d) { return d.data(); });
+      gRender();
+    }, err);
+  }
+
+  function gPagado(id) {
+    return G.pagos.filter(function (p) { return p.socioId === id; }).reduce(function (acc, p) { return acc + Number(p.monto || 0); }, 0);
+  }
+  function gCargado(x) { return x.cargado != null ? Number(x.cargado) : gPagado(x.id); }
+  function gSaldo(x) { return Math.round((gCargado(x) - gPagado(x.id)) * 100) / 100; }
+  function gSaldoTxt(x) {
+    var saldo = gSaldo(x);
+    if (saldo > 0) return '<span style="color:#c98a00">Falta ' + gMoney(saldo) + '</span>';
+    if (saldo < 0) return '<span style="color:#c23b3b">Pagó de más ' + gMoney(-saldo) + '</span>';
+    return '<span style="color:#2f8f4e">Al día</span>';
+  }
+
+  function gCobrar(id, plan, base, monto, nuevoCargado) {
+    var hoy = gToday();
+    var vence = gAdd(base, GPLANES[plan].dias);
+    return G.db.collection("registro_socios").doc(id).update({ plan: plan, vence: vence, cargado: nuevoCargado }).then(function () {
+      return G.db.collection("registro_pagos").add({ socioId: id, fecha: hoy, monto: Number(monto || 0), plan: plan });
+    });
+  }
+
+  function gSetMontoDefault() {
+    var f = document.getElementById("gym-form");
+    var p = gNormPlan(f.plan.value);
+    if (p) {
+      if (f.acordado.dataset.auto !== "0") { f.acordado.value = GPLANES[p].precio; f.acordado.dataset.auto = "1"; }
+      if (f.monto.dataset.auto !== "0") { f.monto.value = f.acordado.value; f.monto.dataset.auto = "1"; }
+    }
+    gMontoInfo();
+  }
+  function gMontoInfo() {
+    var f = document.getElementById("gym-form");
+    var info = document.getElementById("gym-monto-info");
+    if (!gNormPlan(f.plan.value)) { info.textContent = "Escribe un plan para continuar."; return; }
+    var falta = Math.round((Number(f.acordado.value || 0) - Number(f.monto.value || 0)) * 100) / 100;
+    info.textContent = falta > 0 ? "Quedará debiendo " + gMoney(falta) : (falta < 0 ? "Cobra de más " + gMoney(-falta) : "Queda al día");
+    info.style.color = falta > 0 ? "#c98a00" : (falta < 0 ? "#c23b3b" : "#2f8f4e");
+  }
+
+  function gNeedDb() { if (!G.db) { gMsg("La base de datos no está disponible en esta sesión."); return false; } return true; }
+
+  document.getElementById("gym-nuevo").addEventListener("click", function () {
+    if (!gNeedDb()) return;
+    G.editId = null;
+    var f = document.getElementById("gym-form");
+    f.reset(); f.inicio.value = gToday(); f.inicio.disabled = false; f.plan.disabled = false;
+    gFillFechas();
+    f.monto.dataset.auto = "1";
+    f.acordado.dataset.auto = "1";
+    gSetMontoDefault();
+    document.getElementById("gym-dlg-title").textContent = "Nuevo socio";
+    document.getElementById("gym-err").textContent = "";
+    document.getElementById("gym-dlg").showModal();
+  });
+  document.getElementById("gym-cancelar").addEventListener("click", function () { document.getElementById("gym-dlg").close(); });
+
+  document.getElementById("gym-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!gNeedDb()) return;
+    var f = document.getElementById("gym-form");
+    var telefono = f.telefono.value.trim();
+    var errEl = document.getElementById("gym-err");
+    if (!/^[0-9+ ]{7,15}$/.test(telefono)) { errEl.textContent = "Escribe un número de teléfono válido."; return; }
+    if (G.socios.some(function (s) { return String(s.telefono) === telefono && s.id !== G.editId; })) { errEl.textContent = "Ya existe un socio con ese teléfono."; return; }
+    var datos = { nombre: f.nombre.value.trim(), telefono: telefono };
+    var op;
+    if (G.editId) {
+      op = G.db.collection("registro_socios").doc(G.editId).update(datos).then(function () { gMsg("Socio actualizado."); });
+    } else {
+      var plan = gNormPlan(f.plan.value), inicio = gNormFecha(f.inicio.value);
+      if (!inicio) { errEl.textContent = "Escribe la fecha como 2026-12-20 o 20/12/2026."; return; }
+      if (!plan) { errEl.textContent = "Escribe un plan válido: Diario, Semanal, Mensual, Trimestral o Anual."; return; }
+      var acordado = Number(f.acordado.value), monto = Number(f.monto.value);
+      if (!(acordado >= 0) || f.acordado.value === "") { errEl.textContent = "Escribe el precio acordado."; return; }
+      if (!(monto >= 0) || f.monto.value === "") { errEl.textContent = "Escribe cuánto cobras hoy."; return; }
+      var alta = Object.assign({}, datos, { plan: plan, vence: gAdd(inicio, GPLANES[plan].dias), ultimaEntrada: "", cargado: acordado });
+      op = G.db.collection("registro_socios").add(alta).then(function (ref) {
+        return G.db.collection("registro_pagos").add({ socioId: ref.id, fecha: gToday(), monto: monto, plan: plan });
+      }).then(function () { gMsg("Socio registrado y pago cobrado."); });
+    }
+    op.then(function () { document.getElementById("gym-dlg").close(); }).catch(function () { errEl.textContent = "No se pudo guardar. Intenta de nuevo."; });
+  });
+
+  document.getElementById("g-rows").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-gact]");
+    if (!b || !gNeedDb()) return;
+    var s = G.socios.find(function (x) { return x.id === b.getAttribute("data-id"); });
+    if (!s) return;
+    var act = b.getAttribute("data-gact"), hoy = gToday();
+    if (act === "entrada") {
+      if (gEstado(s).cls === "g-ven") { gMsg("Membresía vencida: no puede entrar hasta renovar."); return; }
+      G.db.collection("registro_socios").doc(s.id).update({ ultimaEntrada: hoy })
+        .then(function () { return G.db.collection("registro_asistencias").add({ socioId: s.id, fecha: hoy }); })
+        .then(function () { gMsg("Entrada registrada para " + s.nombre + "."); });
+    } else if (act === "renovar") {
+      G.renId = s.id;
+      var rf = document.getElementById("gym-ren-form");
+      rf.reset();
+      rf.plan.value = s.plan;
+      rf.acordado.value = GPLANES[s.plan] ? GPLANES[s.plan].precio : "";
+      rf.monto.value = rf.acordado.value;
+      document.getElementById("ren-nombre").textContent = s.nombre;
+      document.getElementById("ren-err").textContent = "";
+      renInfo();
+      document.getElementById("gym-ren").showModal();
+      return;
+    } else if (act === "editar") {
+      G.editId = s.id;
+      var f = document.getElementById("gym-form"); f.reset();
+      f.nombre.value = s.nombre; f.telefono.value = s.telefono || "";
+      f.plan.value = s.plan; f.inicio.value = s.vence; f.inicio.disabled = true; f.plan.disabled = true;
+      document.getElementById("gym-dlg-title").textContent = "Editar socio";
+      document.getElementById("gym-err").textContent = "";
+      document.getElementById("gym-dlg").showModal();
+    } else if (act === "eliminar") {
+      if (G.armedId !== s.id) {
+        G.armedId = s.id;
+        clearTimeout(G.armedTimer);
+        G.armedTimer = setTimeout(function () { G.armedId = null; gRender(); }, 5000);
+        gRender();
+        gMsg("Toca Confirmar para eliminar a " + s.nombre + ". Esta acción no se puede deshacer.");
+        return;
+      }
+      G.armedId = null;
+      clearTimeout(G.armedTimer);
+      G.db.collection("registro_socios").doc(s.id).delete().then(function () { gMsg("Socio eliminado."); }).catch(function () { gMsg("No se pudo eliminar el socio."); });
+      gRender();
+    }
+  });
+
+  function renInfo() {
+    var rf = document.getElementById("gym-ren-form");
+    var info = document.getElementById("ren-info");
+    var x = G.socios.find(function (y) { return y.id === G.renId; });
+    var nuevoCargado = (x ? gCargado(x) : 0) + Number(rf.acordado.value || 0);
+    var nuevoPagado = (x ? gPagado(x.id) : 0) + Number(rf.monto.value || 0);
+    var falta = Math.round((nuevoCargado - nuevoPagado) * 100) / 100;
+    info.textContent = falta > 0 ? "Quedará debiendo " + gMoney(falta) : (falta < 0 ? "Cobra de más " + gMoney(-falta) : "Queda al día");
+    info.style.color = falta > 0 ? "#c98a00" : (falta < 0 ? "#c23b3b" : "#2f8f4e");
+  }
+  document.getElementById("ren-cancelar").addEventListener("click", function () { document.getElementById("gym-ren").close(); });
+  document.getElementById("gym-ren-form").plan.addEventListener("input", renInfo);
+  document.getElementById("gym-ren-form").monto.addEventListener("input", renInfo);
+  document.getElementById("gym-ren-form").acordado.addEventListener("input", renInfo);
+  document.getElementById("gym-ren-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!gNeedDb() || !G.renId) return;
+    var rf = document.getElementById("gym-ren-form");
+    var s = G.socios.find(function (x) { return x.id === G.renId; });
+    var plan = gNormPlan(rf.plan.value);
+    var monto = Number(rf.monto.value);
+    var err = document.getElementById("ren-err");
+    if (!plan) { err.textContent = "Escribe un plan válido."; return; }
+    if (!(monto >= 0) || rf.monto.value === "") { err.textContent = "Escribe el monto cobrado."; return; }
+    if (!s) { err.textContent = "No se encontró el socio."; return; }
+    var hoy = gToday();
+    var base = s.vence >= hoy ? s.vence : hoy;
+    var acordado = Number(rf.acordado.value);
+    if (!(acordado >= 0) || rf.acordado.value === "") { err.textContent = "Escribe el precio acordado."; return; }
+    gCobrar(s.id, plan, base, monto, gCargado(s) + acordado).then(function () {
+      document.getElementById("gym-ren").close();
+      gMsg(s.nombre + " renovó " + plan + " por " + gMoney(monto) + ". Vence el " + gAdd(base, GPLANES[plan].dias) + ".");
+    }).catch(function () { err.textContent = "No se pudo guardar. Intenta de nuevo."; });
+  });
+
+  document.getElementById("gym-form").plan.addEventListener("input", gSetMontoDefault);
+  document.getElementById("gym-form").acordado.addEventListener("input", function () {
+    this.dataset.auto = "0";
+    gMontoInfo();
+  });
+  document.getElementById("gym-form").monto.addEventListener("input", function () {
+    this.dataset.auto = "0";
+    gMontoInfo();
+  });
+
+  document.getElementById("g-ing-in").addEventListener("change", function () {
+    if (!gNeedDb()) return;
+    var v = this.value === "" ? NaN : Number(this.value);
+    if (!(v >= 0)) { gRender(); gMsg("Escribe un monto válido."); return; }
+    var mes = gToday().slice(0, 7);
+    G.db.collection("registro_ajustes").doc("ingresos-" + mes).set({ mes: mes, monto: v, actualizado: gToday() })
+      .then(function () { gMsg("Ingresos del mes actualizados a " + gMoney(v) + ". El registro de cobros sigue visible abajo."); });
+  });
+  document.getElementById("g-ing-reset").addEventListener("click", function () {
+    if (!gNeedDb()) return;
+    var mes = gToday().slice(0, 7);
+    G.db.collection("registro_ajustes").doc("ingresos-" + mes).delete()
+      .then(function () { gMsg("Ingresos del mes otra vez según el registro de cobros."); });
+  });
+
+  ["g-q", "g-fe", "g-fp"].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener("input", gRender); el.addEventListener("change", gRender);
+  });
+
+  document.getElementById("gym-export").addEventListener("click", function () {
+    var lines = ["nombre,telefono,plan,vence"];
+    G.socios.forEach(function (s) {
+      lines.push([s.nombre, s.telefono || "", s.plan, s.vence].map(function (v) { return '"' + String(v || "").replace(/"/g, '""') + '"'; }).join(","));
+    });
+    var csv = lines.join("\n");
+    var nombre = "socios-" + gToday() + ".csv";
+    var dl = (window.claude && typeof claude.use === "function") ? Promise.resolve(claude.use("downloads")) : Promise.resolve(null);
+    dl.then(function (d) {
+      if (!d) { gMsg("La exportación no está disponible aquí."); return; }
+      return d.save({ filename: nombre, data: csv }).then(function () { gMsg("CSV exportado."); });
+    }).catch(function () { gMsg("No se pudo exportar el archivo."); });
+  });
+
+  /* Permisos de la página: el visitante decide en el aviso del navegador */
+  document.getElementById("gym-permisos").addEventListener("click", function () {
+    if (!(window.claude && typeof claude.use === "function")) { gMsg("Los permisos no están disponibles aquí."); return; }
+    Promise.resolve(claude.use("permissions")).then(function (perm) {
+      if (!perm) { gMsg("Los permisos no están disponibles en esta vista."); return null; }
+      return perm.request();
+    }).then(function (estados) {
+      if (!estados) return;
+      var pendientes = Object.keys(estados).filter(function (k) { return estados[k] !== "granted"; });
+      gMsg(pendientes.length ? "Permisos pendientes: " + pendientes.join(", ") + ". Revisa el menú Permisos del artefacto." : "Permisos concedidos. Ya puedes usar el registro y exportar.");
+    }).catch(function () { gMsg("No se pudieron pedir los permisos. Abre el menú Permisos del artefacto."); });
+  });
+
+  /* Quién está conectado: administradores con la sección abierta */
+  function gPeersRender() {
+    var el = document.getElementById("gym-conectados");
+    var peers = G.room ? G.room.peers() : [];
+    var ids = [], seen = {};
+    peers.forEach(function (p) {
+      var id = p.presence && p.presence.uid;
+      if (id && !seen[id]) { seen[id] = true; ids.push(String(id)); }
+    });
+    if (!ids.length) { el.textContent = "Administradores conectados: 0"; return; }
+    var pr = G.user ? G.user.profiles(ids) : Promise.resolve({});
+    Promise.resolve(pr).then(function (ps) {
+      var nombres = ids.map(function (id) {
+        if (id === G.meId) return "tú";
+        var perfil = ps && ps[id];
+        return (perfil && perfil.name) || "Administrador";
+      });
+      el.textContent = "Administradores conectados: " + ids.length + " · " + nombres.join(", ");
+    });
+  }
+
+  function gPresence() {
+    if (!(window.claude && typeof claude.use === "function")) return;
+    Promise.all([Promise.resolve(claude.use("user")), Promise.resolve(claude.use("room"))]).then(function (r) {
+      var u = r[0], room = r[1];
+      if (!u || !room) return;
+      G.user = u; G.room = room;
+      return Promise.resolve(u.me()).then(function (me) {
+        G.meId = String(me.id);
+        room.presence({ uid: G.meId });
+        room.onPeers(function () { gPeersRender(); });
+        gPeersRender();
+      });
+    }).catch(function () {});
+  }
+
+  /* Solo administradores ven la sección y acceden a la base de datos de socios */
+  (function gInit() {
+    if (!(window.claude && typeof claude.use === "function")) return;
+    var timeout = function (ms) { return new Promise(function (r) { setTimeout(function () { r(null); }, ms); }); };
+    Promise.race([Promise.resolve(claude.use("user")), timeout(10000)]).then(function (u) {
+      if (!u) return false;
+      return Promise.resolve(u.canEdit()).then(function (ok) { return !!ok; });
+    }).then(function (ok) {
+      if (!ok) return;
+      document.getElementById("nav-gym").hidden = false;
+      gPresence();
+      return Promise.race([Promise.resolve(claude.use("db")), timeout(20000)]).then(function (db) {
+        G.db = db;
+        if (db) { document.getElementById("gym-estado").textContent = "Conectado a la base de datos de BOCETOW"; gSubscribe(); }
+        else { document.getElementById("gym-estado").textContent = "Base de datos no disponible"; }
+        gRender();
+      });
+    }).catch(function () {});
+  })();
+
+  /* ---------- Tema ---------- */
+  var root = document.documentElement;
+  root.setAttribute("data-theme", "light");
+  document.getElementById("theme").addEventListener("click", function () {
+    root.setAttribute("data-theme", root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+})();
+</script>
+</body>
+</html>
